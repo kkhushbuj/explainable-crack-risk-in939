@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,23 +21,6 @@
   --bar:64px; --gut:clamp(16px,4vw,44px);
   color-scheme:dark;
 }
-@media (prefers-color-scheme:light){
-  :root:not([data-theme="dark"]){
-    --ground:#eceff0; --surface:#ffffff; --surface-2:#e1e6e8; --step:#d3dadd;
-    --ink:#101417; --ink-2:#465154; --ink-3:#6c787b;
-    --accent:#e2470d; --accent-text:#b73706; --on-accent:#ffffff;
-    --cool:#0e7c8a; --cool-text:#0b6772;
-    color-scheme:light;
-  }
-}
-:root[data-theme="light"]{
-  --ground:#eceff0; --surface:#ffffff; --surface-2:#e1e6e8; --step:#d3dadd;
-  --ink:#101417; --ink-2:#465154; --ink-3:#6c787b;
-  --accent:#e2470d; --accent-text:#b73706; --on-accent:#ffffff;
-  --cool:#0e7c8a; --cool-text:#0b6772;
-  color-scheme:light;
-}
-:root[data-theme="dark"]{ color-scheme:dark; }
 
 *{box-sizing:border-box}
 html{scroll-padding-top:var(--bar)}
@@ -263,7 +246,6 @@ footer a.l{font-weight:600;text-underline-offset:4px}
       <a href="#literature">Literature</a><a href="#model">Model</a><a href="#sensors">Sensors</a><a href="#limits">Limits</a>
     </nav>
     <div class="bar-end">
-      <button class="btn btn-ghost" id="theme" type="button" aria-label="Switch colour theme">Light</button>
       <a class="btn" href="../paper/IN939_LPBF_paper.pdf"><span>Read<span class="hs"> the</span> paper</span></a>
     </div>
   </div>
@@ -474,7 +456,7 @@ footer a.l{font-weight:600;text-underline-offset:4px}
     <div class="sec-head">
       <span class="tag" data-reveal>What this does not show</span>
       <h2 id="lim-h" data-reveal>Limits, stated up front.</h2>
-      <p class="sub" data-reveal>The two decisions that shaped the method were reviewed and approved by the project supervisor, Prof. Gregory Gibbons.</p>
+      <p class="sub" data-reveal>The two decisions that shaped the method were reviewed and approved by the project supervisor.</p>
     </div>
     <ol class="limits">
       <li data-reveal><h3>Small real sample</h3><p>Ten acoustic recordings are enough to read one at a time, not to train or statistically validate a model.</p></li>
@@ -571,25 +553,6 @@ footer a.l{font-weight:600;text-underline-offset:4px}
     row.querySelector(".conf > span:last-child").textContent = r[5];
     recs.appendChild(row);
   });
-
-  /* ---------- theme ---------- */
-  var btn = document.getElementById("theme");
-  function isLight() {
-    var t = root.getAttribute("data-theme");
-    if (t) return t === "light";
-    return window.matchMedia("(prefers-color-scheme: light)").matches;
-  }
-  function syncBtn() { btn.textContent = isLight() ? "Dark" : "Light"; }
-  try { var saved = localStorage.getItem("cr-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
-  syncBtn();
-  btn.addEventListener("click", function () {
-    var next = isLight() ? "dark" : "light";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("cr-theme", next); } catch (e) {}
-    syncBtn();
-    window.dispatchEvent(new Event("themechange"));
-  });
-  window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", function () { syncBtn(); window.dispatchEvent(new Event("themechange")); });
 
   /* ---------- hero: a part being printed ---------- */
   (function bed() {
